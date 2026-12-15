@@ -5,6 +5,7 @@ services:
     plan: free
     region: singapore
     healthCheckPath: /
+
     envVars:
       - key: INIT_DEMO_DB
         value: "true"
@@ -12,24 +13,11 @@ services:
       - key: SQL_GATEWAY_ENABLED
         value: "false"
 
-      - key: RENDER_DATABASE_URL
-        fromDatabase:
-          name: email-list-chapter13-db
-          property: connectionString
+      - key: DB_URL
+        sync: false
 
       - key: DB_USER
-        fromDatabase:
-          name: email-list-chapter13-db
-          property: user
+        sync: false
 
       - key: DB_PASSWORD
-        fromDatabase:
-          name: email-list-chapter13-db
-          property: password
-
-databases:
-  - name: email-list-chapter13-db
-    databaseName: murach
-    plan: free
-    region: singapore
-    ipAllowList: []
+        sync: false
