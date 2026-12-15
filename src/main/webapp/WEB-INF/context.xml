@@ -1,0 +1,9 @@
+<Context path="/ch12email">
+    <Resource name="jdbc/murach" auth="Container"
+              driverClassName="com.mysql.jdbc.Driver"
+              url="jdbc:postgresql://localhost:5432/murach"
+              username="murach_user" password="sesame"
+              maxActive="100" maxIdle="30" maxWait="10000"
+              logAbandoned="true" removeAbandoned="true"
+              removeAbandonedTimeout="60" type="javax.sql.DataSource" />
+</Context>
